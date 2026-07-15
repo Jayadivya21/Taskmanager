@@ -9,7 +9,7 @@ A complete Flask application demonstrating:
  - Dashboard
 """
  
-from flask import Flask, render_template, request, redirect, url_for, flash, session0
+from flask import Flask, render_template, request, redirect, url_for, flash, session
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
 from functools import wraps
@@ -101,8 +101,7 @@ def register():
         flash('Account created successfully! Please log in.', 'success')
         return redirect(url_for('login'))
  
-    return render_t
-emplate('register.html')
+    return render_template('register.html')
  
  
 @app.route('/login', methods=['GET', 'POST'])
